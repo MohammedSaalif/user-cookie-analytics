@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CausalFunnel Demo Store</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-weight: 800;
+            color: #4f46e5;
+            letter-spacing: -0.025em;
+        }
+        .container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #4f46e5;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+        .card p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CausalFunnel Demo</h1>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Welcome to the Analytics Demo</h2>
+            <p>Click around this page to generate tracking events. The CausalFunnel script is running in the background.</p>
+            <button class="btn" id="cta-button">Click Me!</button>
+        </section>
+
+        <section class="grid">
+            <div class="card" id="card-1">
+                <h3>Feature One</h3>
+                <p>Detailed insights into user journeys. Track every click and page view effortlessly.</p>
+            </div>
+            <div class="card" id="card-2">
+                <h3>Feature Two</h3>
+                <p>Visualize behavior with heatmaps. See exactly where your users are clicking the most.</p>
+            </div>
+            <div class="card" id="card-3">
+                <h3>Feature Three</h3>
+                <p>Session replay and analysis. Understand the why behind user actions.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Include the tracker script -->
+    <script src="tracker.js"></script>
+    <script>
+        // Simple interactions to simulate app feeling
+        document.getElementById('cta-button').addEventListener('click', () => {
+            alert('Button clicked! An event has been tracked.');
+        });
+        
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.backgroundColor = '#f3f4f6';
+                setTimeout(() => {
+                    this.style.backgroundColor = 'white';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
